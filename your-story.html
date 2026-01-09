@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+<link rel="script" href="index.html">
+
+<script src="script.js"></script>
+<style>
+    
+        .sizes span {
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            margin-right: 5px;
+            border-radius: 4px;
+            user-select: none;
+        }
+        .sizes span.active {
+            background-color: #ff6f61;
+            color: white;
+            border-color: #ff6f61;
+        }
+        .buy-btn {
+            background-color: #ff6f61;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .buy-btn:hover {
+            background-color: #e55a4e;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        #fo{
+            height: 320px;
+        }
+
+        footer {
+            background-color: grey;
+            color: #fff;
+            padding: 40px 80px;
+            
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+            padding: -7opx;
+            
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 12px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 10px;
+        }
+
+        .footer-section ul li {
+            margin: 8px 0;
+        }
+
+        .footer-section ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+            }
+            .footer-section {
+                margin: 20px 0;
+            }
+        }
+      .whatsapp-btn{
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background:#25D366;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  cursor:pointer;
+  z-index:10000;
+  box-shadow:0 8px 18px rgba(0,0,0,.3);
+  transition:0.3s;
+}
+.whatsapp-btn:hover{
+  transform:scale(1.1);
+}
+
+/* Chat Box */
+.whatsapp-chat-box{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:350px;
+  border-radius:18px;
+  overflow:hidden;
+  display:none;
+  z-index:10000;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+/* Header */
+.chat-header{
+  background:linear-gradient(135deg,#00614B,#003B2E);
+  color:white;
+  padding:18px 20px;
+}
+.chat-header h5{
+  margin:5px 0;
+  font-weight:700;
+}
+
+/* Body */
+.chat-body{
+  background:white;
+  padding:18px;
+}
+* LOGO CENTER */
+.logo{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.logo img{
+  width:110px;
+}
+
+/* RIGHT ICONS */
+.nav-right{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.nav-right i{
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .navbar{
+    padding:10px 20px;
+  }
+  .nav-left{
+    gap:12px;
+  }
+  .logo img{
+    width:90px;
+  }
+}
+.rewards-btn{
+  position: fixed;
+  left: 0;
+  top: 86%;
+  background: linear-gradient(45deg,#2e2e2e,#6b3fa0);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: .3s;
+}
+.rewards-btn{
+  position: fixed;
+  left: 0;
+  bottom: 20px;  /* Easy control */
+}
+
+.rewards-btn:hover{
+  left: 0;
+}
+.video-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+/* Responsive Video Box */
+.medium-video{
+  width: 1000px;
+  max-width: 90%;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+
+  /* keep perfect video shape */
+  aspect-ratio: 16/9;
+}
+
+.medium-video video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* removes black spaces */
+  display: block;
+}
+.story-text{
+  text-align: center;     /* centers text */
+  max-width: 900px;       /* optional - keeps line neat */
+  margin: 30px auto;      /* centers block on page */
+  line-height: 1.6;
+}
+
+
+</style>
+</head>
+<body>
+
+  <div class="shipping-bar">
+    FREE SHIPPING <span>Across India For Paid Orders Over ₹899</span>
+  </div>
+  
+    
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <img src="Asserts/log.jpg" alt="Logo" id="logo">
+            <div class="icon-bar">
+                <a href="search.html"><i class="fa fa-search"></i></a>
+                <a href="gift.html"><i class="fa fa-gift"></i></a>
+                <a href="profile.html"><i class="fa fa-user"></i></a>
+                <a href="wishlist.html"><i class="fa fa-heart"></i></a>
+                <a href="track-order.html"><i class="fa fa-shopping-cart"></i></a>
+            </div>
+        </div>
+          <nav class="navbar">
+            <a href="celebrity.html" class="link-1">CELEBRITY LOOKS</a>
+            <a href="newarrivals.html" class="link-1">NEW ARRIVALS</a>
+           <div class="dropdown">
+                <a href="shirts.html" class="link-1 dropdown-link">SHIRTS <span class="drop-arrow"></span></a>
+                <div class="dropdown-menu">
+                    <a href="printed.html">Printed</a>
+                    <a href="Stripe.html">Stripe Shirts</a>
+                    <a href="cotton.html">Cotton Shirts</a>
+                    <a href="checked.html">Checked Shirts</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="t-shirts.html" class="link-1 dropdown-link">T-SHIRTS <span class="drop-arrow"></span></a>
+                <div class="dropdown-menu">
+                    <a href="polo.html">Polo</a>
+                    <a href="vneck.html">V Neck</a>
+                   
+                </div>
+            </div>
+    
+            <div class="dropdown">
+                <a href="trousers.html" class="link-1 dropdown-link">TROUSERS <span class="drop-arrow"></span></a>
+                <div class="dropdown-menu">
+                    <a href="workwear.html">Work Wear</a>
+                    <a href="casualwear.html">Casual Wear</a>
+                </div>
+            </div>
+    
+            <div class="dropdown">
+                <a href="innerwear.html" class="link-1 dropdown-link">INNERWEAR <span class="drop-arrow"></span></a>
+                <div class="dropdown-menu">
+                    <a href="brief.html">Brief</a>
+                    <a href="boxer.html">Boxer</a>
+                </div>
+            </div>
+    
+            <div class="dropdown">
+                <a href="comfortwear.html" class="link-1 dropdown-link">COMFORTWEAR <span class="drop-arrow"></span></a>
+                <div class="dropdown-menu">
+                    <a href="loungewear.html">Loungewear</a>
+                </div>
+            </div>
+           <div class="dropdown">
+                <a href="essentials.html" class="link-1 dropdown-link">ESSENTIALS<span class="drop-arrow"></span></a>
+                <div class="dropdown-menu">
+                    <a href="perfume.html">Perfume</a>
+                    <a href="deodorant.html">Deodorant</a>
+                    <a href="loungewear.html">Loungewear</a>
+                    <a href="innerwear.html">Innerwear</a>
+    
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="story-text">
+        <h1>YOUR STORY YOUR STYLE</h1>
+        <p>
+          At OTTO, your journey inspires us. This campaign celebrates the stories
+          behind your style — the grit, the growth, and the glory.
+        </p>
+      </div>
+      
+  
+   
+    <div class="medium-video">
+        <video autoplay muted loop controls>
+          <source src="images/ot5.mp4 " type="video/mp4">
+        </video>
+      </div>
+      
+      <div class="medium-video">
+        <video autoplay muted loop controls>
+          <source src="images/ot7.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="medium-video">
+        <video autoplay muted loop controls>
+          <source src="images/ot9.mp4" type="video/mp4">
+        </video>
+      </div>
+      
+      <div style="text-align:center;">
+        <a href="index.html" style="
+          display:inline-block;
+          background:#000;
+          color:#fff;
+          padding:10px 18px;
+          border-radius:8px;
+          text-decoration:none;
+          font-weight:bold;">
+          ⬅ Back to Home
+      </a>      
+
+    </div>
+
+    <div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+<style>
+/* ===== BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI', Arial, sans-serif;
+  background:linear-gradient(135deg,#eef2f7,#d9e4f5);
+  min-height:100vh;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:520px;
+  margin:40px auto;
+  background:#fff;
+  padding:32px 28px;
+  border-radius:20px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.12);
+  transition:all 0.3s;
+}
+
+/* ===== TITLE ===== */
+h2{
+  text-align:center;
+  margin-bottom:30px;
+  font-weight:700;
+  color:#2c3e50;
+  letter-spacing:0.5px;
+}
+
+/* ===== INFO BOXES ===== */
+.product-box{
+  background:#fdfdfd;
+  padding:20px 18px;
+  border-radius:16px;
+  margin-bottom:20px;
+  text-align:center;
+  border:1px solid #e0e6f0;
+  box-shadow:0 6px 18px rgba(0,0,0,0.05);
+  transition:all 0.3s;
+}
+
+.product-box:hover{
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.product-box h4{
+  margin-top:12px;
+  font-weight:600;
+  color:#1f3c88;
+}
+
+.product-box p{
+  margin:6px 0;
+  color:#555;
+  font-size:14px;
+}
+
+.product-box img{
+  max-width:180px;
+  height:auto;
+  border-radius:12px;
+  margin-bottom:10px;
+  border:2px solid #ddd;
+}
+
+/* ===== QTY ===== */
+.qty-box{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  margin:22px 0 12px;
+  font-size:18px;
+}
+
+.qty-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#4a90e2;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.3s;
+}
+
+.qty-btn:hover{
+  background:#1f61b3;
+  transform:scale(1.1);
+}
+
+#qty{
+  min-width:36px;
+  text-align:center;
+  font-weight:600;
+  color:#e74c3c;
+  font-size:18px;
+}
+
+/* ===== INPUT ===== */
+.label{
+  font-weight:600;
+  margin-top:16px;
+  color:#1f3c88;
+  display:block;
+  font-size:15px;
+}
+
+input{
+  width:100%;
+  padding:14px 16px;
+  margin-top:8px;
+  border-radius:12px;
+  border:1px solid #ccd3dd;
+  font-size:15px;
+  transition:all 0.3s;
+}
+
+input:focus{
+  outline:none;
+  border-color:#4a90e2;
+  box-shadow:0 0 0 3px rgba(74,144,226,.2);
+}
+
+/* ===== BUTTONS ===== */
+button{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-weight:600;
+}
+
+button:hover{
+  opacity:0.95;
+}
+
+.use-reward{
+  background:#27ae60;
+  color:#fff;
+  display:none;
+  margin-top:10px;
+}
+
+.place-order{
+  background:linear-gradient(90deg,#4a90e2,#357ab8);
+  color:#fff;
+  font-weight:700;
+  letter-spacing:0.5px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.12);
+}
+
+.place-order:hover{
+  box-shadow:0 8px 24px rgba(0,0,0,0.16);
+}
+
+/* ===== TOTAL ===== */
+.total{
+  font-size:22px;
+  font-weight:700;
+  margin-top:22px;
+  text-align:right;
+  color:#e67e22;
+  letter-spacing:0.5px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:520px){
+  .container{
+    margin:20px 12px;
+    padding:26px 18px;
+  }
+
+  .product-box img{
+    max-width:140px;
+  }
+
+  .qty-box{
+    gap:14px;
+    font-size:16px;
+  }
+
+  #qty{
+    min-width:28px;
+    font-size:16px;
+    color:#e74c3c;
+  }
+
+  .total{
+    font-size:20px;
+  }
+
+  button{
+    font-size:15px;
+    padding:12px;
+  }
+}
+#c1{
+  color:green;
+}
+/* ===== DELIVERY & PRODUCT BOXES ===== */
+#delivery-info, #product-box {
+  background: linear-gradient(135deg, #fef9f9, #e0f7fa); /* soft gradient */
+  border-radius: 20px;
+  padding: 22px 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s ease;
+  text-align: left;
+}
+
+#delivery-info:hover, #product-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== HEADINGS ===== */
+#delivery-info h4 {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* gradient text for heading */
+  margin-bottom: 14px;
+}
+
+#product-box h4 {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* gradient text for product name */
+  margin-bottom: 14px;
+}
+
+/* ===== PARAGRAPH TEXT ===== */
+#delivery-info p {
+  font-size: 15px;
+  color: #34495e;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+#product-box p {
+  font-size: 15px;
+  color: #2c3e50;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+/* ===== PRODUCT IMAGE ===== */
+#product-box img {
+  display: block;
+  max-width: 180px;
+  height: auto;
+  margin: 0 auto 12px;
+  border-radius: 15px;
+  border: 2px solid #f39c12;
+  transition: all 0.4s ease;
+}
+
+#product-box img:hover {
+  transform: scale(1.08);
+  border-color: #e67e22;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== EXTRA EFFECTS ===== */
+#delivery-info p span, #product-box p span {
+  font-weight: 600;
+  color: #ff8c42; /* make key info stand out */
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="c1">💰Checkout</h2>
+
+<!-- DELIVERY INFO -->
+<div id="delivery-info" class="product-box"></div>
+
+<!-- PRODUCT INFO -->
+<div id="product-box" class="product-box"></div>
+
+<!-- QUANTITY SELECTOR -->
+<div class="qty-box">
+  <button class="qty-btn" onclick="changeQty(-1)">−</button>
+  <span id="qty">1</span>
+  <button class="qty-btn" onclick="changeQty(1)">+</button>
+</div>
+
+<!-- PHONE INPUT FOR WALLET REWARDS -->
+<label class="label">Enter Phone Number for Wallet Rewards</label>
+<input type="text" id="phone" placeholder="Enter Phone Number">
+
+<button id="useRewardBtn" class="use-reward" onclick="applyReward()">Use Reward</button>
+
+<!-- TOTAL -->
+<div class="total">
+  Total: ₹<span id="totalPrice">0</span>
+</div>
+
+<!-- PLACE ORDER -->
+<button class="place-order" onclick="goPayment()">Continue To Payment</button>
+
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("walletUsers")) || [];
+let rewardApplied = false;
+let rewardUsed = 0;
+let qty = 1;
+
+// DELIVERY INFO
+const delivery = JSON.parse(localStorage.getItem("deliveryDetails"));
+if(delivery){
+ document.getElementById("delivery-info").innerHTML = `
+  <h4>Delivery Info</h4>
+  <p>Name: <span style="color:#2c3e50;font-weight:600;">${delivery.name}</span></p>
+  <p>Mobile: <span style="color:#2c3e50;font-weight:600;">${delivery.mobile}</span></p>
+  <p>Address: <span style="color:#2c3e50;font-weight:600;">${delivery.address}, ${delivery.city} - ${delivery.pincode}</span></p>
+ `;
+}
+
+// PRODUCT INFO
+const product = JSON.parse(localStorage.getItem("productForDelivery")) || 
+{productName:"Product", price:0, productImage:"", size:"N/A"};
+
+document.getElementById("product-box").innerHTML = `
+  <img src="${product.productImage}" alt="${product.productName}">
+  <h4>${product.productName}</h4>
+  <p>Price: <span style="color:#e67e22;">₹${product.price}</span></p>
+  <p>Size: <span style="color:#2c3e50;">${product.size}</span></p>
+`;
+
+let productPrice = parseFloat(product.price);
+
+// QUANTITY CHANGE
+function changeQty(val){
+ qty += val;
+ if(qty < 1) qty = 1;
+ document.getElementById("qty").textContent = qty;
+ updateTotal();
+}
+
+// UPDATE TOTAL
+function updateTotal(){
+ let total = productPrice * qty;
+
+ if(rewardApplied){
+    total = total - rewardUsed;
+    if(total < 0) total = 0;
+ }
+ document.getElementById("totalPrice").textContent = total.toFixed(2);
+}
+
+// SHOW REWARD BUTTON
+document.getElementById("phone").addEventListener("input", function(){
+ const phone = this.value.trim();
+
+ // Condition: must match delivery phone
+ if(delivery && phone !== delivery.mobile){
+   document.getElementById("useRewardBtn").style.display = "none";
+   rewardApplied = false;
+   rewardUsed = 0;
+   updateTotal();
+   return;
+ }
+
+ const user = users.find(u=>u.phone===phone && u.points>0);
+ const btn = document.getElementById("useRewardBtn");
+
+ if(user){
+   btn.style.display = "block";
+ } else {
+   btn.style.display = "none";
+   rewardApplied = false;
+   rewardUsed = 0;
+   updateTotal();
+ }
+});
+
+// APPLY REWARD
+function applyReward(){
+ const phone = document.getElementById("phone").value.trim();
+
+ // Check phone matches delivery
+ if(delivery && phone !== delivery.mobile){
+   alert("❌ This phone number does not match delivery details. Cannot use wallet points.");
+   return;
+ }
+
+ const user = users.find(u=>u.phone===phone);
+ if(!user) return;
+
+ let maxAvailable = Math.min(user.points, productPrice*qty);
+ let pointsToUse = prompt(`You have ${user.points} points. Enter how many points to use (max ${maxAvailable}):`, maxAvailable);
+ pointsToUse = parseFloat(pointsToUse);
+
+ if(isNaN(pointsToUse) || pointsToUse <= 0){
+    alert("❌ Invalid Reward Amount");
+    return;
+ }
+
+ if(pointsToUse > maxAvailable){
+    alert("❌ Insufficient Wallet Balance");
+    return;
+ }
+
+ rewardUsed = pointsToUse;
+ rewardApplied = true;
+ updateTotal();
+ document.getElementById("useRewardBtn").style.display = "none";
+}
+
+// GO TO PAYMENT
+function goPayment(){
+ const phone = document.getElementById("phone").value.trim();
+
+ // Check phone matches delivery before payment
+ if(delivery && phone !== delivery.mobile){
+   alert("❌ Phone number does not match delivery info. Cannot proceed to payment.");
+   return;
+ }
+
+ if(phone===""){ alert("Enter phone number"); return; }
+
+ let totalPaid = parseFloat(document.getElementById("totalPrice").textContent);
+
+ if(rewardApplied && rewardUsed > 0){
+   let users = JSON.parse(localStorage.getItem("walletUsers")) || [];
+   const user = users.find(u => u.phone === phone);
+   if(user){
+     user.points -= rewardUsed;
+     if(user.points < 0) user.points = 0;
+     localStorage.setItem("walletUsers", JSON.stringify(users));
+   }
+ }
+
+ localStorage.setItem("checkoutFinal", JSON.stringify({
+   product, delivery, phone, qty, rewardUsed, totalPaid, pricePerItem: productPrice
+ }));
+
+ window.location.href="payment.html";
+}
+updateTotal();
+</script>
+
+</body>
+</html>

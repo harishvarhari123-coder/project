@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+<link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(135deg,#6a11cb,#2575fc);
+  font-family:Arial, sans-serif;
+}
+
+.navbar{
+  backdrop-filter: blur(10px);
+}
+
+.signup-wrapper{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.signup-card{
+  background:#fff;
+  border-radius:18px;
+  padding:35px;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  animation:slideUp .6s ease;
+}
+
+@keyframes slideUp{
+  from{transform:translateY(40px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.signup-card h2{
+  font-weight:700;
+}
+
+.form-control{
+  border-radius:12px;
+  padding:12px;
+}
+
+.btn-primary{
+  border-radius:12px;
+  padding:12px;
+  font-weight:600;
+  background:linear-gradient(135deg,#2575fc,#6a11cb);
+  border:none;
+}
+
+.btn-primary:hover{
+  opacity:.9;
+}
+
+.back-home{
+  border-radius:12px;
+  padding:10px;
+}
+
+footer{
+  background:#111;
+  color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">My Website</a>
+  </div>
+</nav>
+
+<!-- Signup -->
+<div class="signup-wrapper">
+  <div class="signup-card">
+    <h2 class="text-center mb-2">Create Account</h2>
+    <p class="text-center text-muted mb-4">
+      Join us & get exclusive offers straight to your inbox
+    </p>
+
+    <form id="signupForm" action="signup.php" method="POST" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+        <div class="invalid-feedback">Please enter your name</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+        <div class="invalid-feedback">Enter a valid email</div>
+      </div>
+
+      <button class="btn btn-primary w-100 mt-2" type="submit">
+        Sign Up
+      </button>
+    </form>
+
+    <a href="index.html" class="btn btn-outline-secondary w-100 mt-3 back-home">
+      Back to Home
+    </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="py-3 text-center mt-auto">
+  © 2025 My Website. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function(){
+  const form = document.getElementById("signupForm");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      form.classList.add("was-validated");
+    }else{
+      window.location.href="thank-you.html";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

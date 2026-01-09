@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Track Order</title>
+<link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{font-family:'Segoe UI', sans-serif; background: linear-gradient(135deg,#e3f2fd,#bbdefb); min-height:100vh; padding:20px;}
+.track-card{max-width:950px;margin:auto;background:#ffffff;border-radius:22px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,.15);}
+.order-info{text-align:center;margin-bottom:30px;}
+.order-info img{width:130px;height:160px;object-fit:contain;border-radius:12px;margin-bottom:15px;border:1px solid #e0e0e0;}
+.progress-step{display:flex;align-items:center;margin-bottom:25px;position:relative;flex-wrap:wrap;}
+.dot{width:36px;height:36px;border-radius:50%;background:#b0bec5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;transition:all .4s ease;z-index:2;}
+.dot.active{background:#2e7d32;transform:scale(1.25);}
+.line-wrapper{flex:1;height:8px;margin:0 15px;background:#cfd8dc;position:relative;overflow:hidden;border-radius:8px;}
+.line-progress{position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(90deg,#43a047,#66bb6a);border-radius:8px;transition:width 1s linear;}
+.step-label{margin-left:10px;font-weight:500;min-width:150px;}
+.step-time{width:100%;text-align:center;font-size:12px;color:#555;margin-top:4px;}
+.bike-track{position:relative;height:40px;margin-bottom:25px;}
+.bike{position:absolute;left:0;font-size:28px;animation: bikeMove 6s linear infinite;}
+@keyframes bikeMove{from{left:0;}to{left:90%;}}
+.btn-step{min-width:160px;margin-bottom:5px;}
+.order-id{color:#1976d2;font-weight:bold;}
+
+.cancel-box{ text-align:center; margin-bottom:20px; display:none; }
+.cancel-msg{ color:#c62828; font-weight:600; margin-top:8px; }
+.refund-msg{ color:#2e7d32; font-weight:600; margin-top:6px; }
+
+.full-delivery{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);color:#fff;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:1050;display:none;
+}
+.full-delivery h1{font-size:48px;margin-bottom:20px;}
+</style>
+</head>
+<body>
+
+<div class="track-card">
+<h3 class="text-center mb-4">🚚 Track Your Order</h3>
+
+<div class="order-info" id="currentOrderBox">
+  <img id="orderImage">
+  <p><b>Order ID:</b> <span id="orderId" class="order-id"></span></p>
+  <p><b>Product:</b> <span id="productName"></span></p>
+  <p><b>Original Price:</b> ₹<span id="originalPrice"></span></p>
+  <p><b>Amount Paid:</b> <span id="finalPrice" style="font-weight:bold"></span></p>
+  <p><b>Status:</b> <span id="orderStatus"></span></p>
+</div>
+
+<div class="cancel-box" id="cancelBox">
+  <button class="btn btn-danger" onclick="cancelOrder()">Cancel Order</button>
+  <h6>If you Want To Cancel Your Order Before 🚚Shipped</h6>
+  <div class="cancel-msg" id="cancelMsg"></div>
+  <div class="refund-msg" id="refundMsg"></div>
+</div>
+
+<div class="bike-track"><div class="bike">🚴</div></div>
+
+<div id="progressContainer" class="mb-3">
+  <div class="progress-step"><div class="dot">1</div><div class="line-wrapper"><div class="line-progress"></div></div><span class="step-label">✅Order Confirmed</span><div class="step-time"></div></div>
+  <div class="progress-step"><div class="dot">2</div><div class="line-wrapper"><div class="line-progress"></div></div><span class="step-label">📦Packed</span><div class="step-time"></div></div>
+  <div class="progress-step"><div class="dot">3</div><div class="line-wrapper"><div class="line-progress"></div></div><span class="step-label">🚚Shipped</span><div class="step-time"></div></div>
+  <div class="progress-step"><div class="dot">4</div><div class="line-wrapper"><div class="line-progress"></div></div><span class="step-label">🛵Out for Delivery</span><div class="step-time"></div></div>
+  <div class="progress-step"><div class="dot">5</div><span class="step-label">🏠Delivered</span><div class="step-time"></div></div>
+</div>
+
+<div class="text-center mb-4 d-flex flex-wrap justify-content-center gap-3">
+  <button class="btn btn-primary btn-step" onclick="startAutoProgress()">Auto Progress</button>
+  <a href="orderhistory.html" class="btn btn-secondary btn-step">Order History</a>
+  <a href="index.html" class="btn btn-success btn-step">Continue Shopping</a>
+  <a href="refund.html" class="btn btn-warning btn-step">💸 Refund History</a>
+</div>
+
+<div id="map" style="height:300px;"></div>
+</div>
+
+<div class="full-delivery" id="deliveryFullScreen">
+  <h1>🎉 Your Order has been Delivered!</h1>
+</div>
+
+<audio id="clapSound" src="images/clap.mp3" preload="auto"></audio>
+
+<script>
+const stepsText=["Order Confirmed","Packed","Shipped","Out for Delivery","Delivered"];
+let orders=JSON.parse(localStorage.getItem("orders"))||[];
+let currentOrderId=localStorage.getItem("currentOrderId");
+let currentOrder=null,autoInterval;
+
+function getCurrentOrder(){
+  if(!orders.length) return null;
+  let o=orders.find(x=>x.id===currentOrderId);
+  if(o) return o;
+  localStorage.setItem("currentOrderId",orders[orders.length-1].id);
+  return orders[orders.length-1];
+}
+
+function renderTracker(order){
+  if(!order) return;
+  currentOrder=order;
+  orderId.textContent=order.id;
+  productName.textContent=order.product?.productName||"";
+  originalPrice.textContent=order.product?.price||0;
+  finalPrice.textContent=order.totalPaid||order.product?.price||0;
+  finalPrice.style.color=order.payMethod==="COD"?"red":"green";
+  orderStatus.textContent=order.status;
+  orderImage.src=order.product?.productImage||"https://via.placeholder.com/130x160";
+  cancelBox.style.display=stepsText.indexOf(order.status)<2?"block":"none";
+  updateProgress(order.status);
+}
+
+function updateProgress(status){
+  document.querySelectorAll(".progress-step").forEach((s,i)=>{
+    let d=s.querySelector(".dot"),l=s.querySelector(".line-progress"),t=s.querySelector(".step-time");
+    if(i<=stepsText.indexOf(status)){
+      d.classList.add("active");
+      d.textContent="✓";
+      if(l) l.style.width="100%";
+      if(t && !t.textContent) t.textContent = new Date().toLocaleString(); // ✅ Add date & time
+    } else {
+      d.classList.remove("active");
+      d.textContent=i+1;
+      if(l) l.style.width="0";
+    }
+  });
+}
+
+function cancelOrder(){
+  if(!confirm("Are you sure you want to cancel this order?")) return;
+  currentOrder.status="Cancelled";
+  orderStatus.textContent="Cancelled";
+  cancelMsg.textContent="❌ Order cancelled successfully";
+
+  let refunds=JSON.parse(localStorage.getItem("refunds"))||[];
+
+  if(currentOrder.payMethod!=="COD"){
+    let amt=currentOrder.totalPaid||currentOrder.product?.price||0;
+    refundMsg.textContent="💸 Processing refund of ₹"+amt+"...";
+    setTimeout(()=>{
+      refunds.push({
+        refundId:"RF"+Date.now(),
+        orderId:currentOrder.id,
+        productName:currentOrder.product?.productName||"",
+        amount:amt,
+        payMethod:currentOrder.payMethod,
+        status:"Refunded",
+        date:new Date().toLocaleString(),
+        review:0,reviewText:""
+      });
+      localStorage.setItem("refunds",JSON.stringify(refunds));
+      refundMsg.textContent="✅ Refund successful. Redirecting...";
+      setTimeout(()=>location.href="refund.html",1500);
+    },2000);
+  } else {
+    refundMsg.textContent="ℹ No refund required (Cash on Delivery)";
+    setTimeout(()=>location.href="index.html",1500);
+  }
+  localStorage.setItem("orders",JSON.stringify(orders));
+}
+
+function startAutoProgress(){
+  let i=stepsText.indexOf(currentOrder.status);
+  autoInterval=setInterval(()=>{
+    if(i<4){
+      i++;
+      currentOrder.status=stepsText[i];
+      renderTracker(currentOrder);
+    } else clearInterval(autoInterval);
+  },8000);
+}
+
+currentOrder=getCurrentOrder();
+renderTracker(currentOrder);
+
+// ✅ Optional: Auto start if payment is done
+if(currentOrder && currentOrder.payMethod !== "COD" && currentOrder.status !== "Cancelled"){
+  startAutoProgress();
+}
+</script>
+
+</body>
+</html>

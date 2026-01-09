@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Refund History</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+  background: linear-gradient(135deg,#1e3c72,#2a5298);
+  min-height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  padding:30px;
+}
+.refund-container{
+  max-width:1000px;
+  margin:auto;
+}
+.refund-card{
+  position:relative;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:25px;
+  color:#fff;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+  animation:fadeIn .6s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.badge-success{background:#2e7d32}
+.star{
+  font-size:26px;
+  cursor:pointer;
+  color:#ccc;
+}
+.star.active{color:gold}
+textarea{
+  resize:none;
+}
+.review-done{
+  color:#9fff9f;
+  font-weight:600;
+  font-size:18px;
+}
+
+/* ❌ Remove Icon */
+.remove-refund{
+  position:absolute;
+  top:12px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+  color:#ffffffaa;
+  transition:color .2s ease, transform .2s ease;
+}
+.remove-refund:hover{
+  color:#ff4d4d;
+  transform:scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="refund-container">
+  <h2 class="text-center text-white mb-4">💸 Refund History</h2>
+  <div id="refundList"></div>
+
+  <div class="text-center mt-4">
+    <a href="index.html" class="btn btn-success me-2">Continue Shopping</a>
+    <a href="orderhistory.html" class="btn btn-light">Order History</a>
+  </div>
+</div>
+
+<script>
+let refunds = JSON.parse(localStorage.getItem("refunds")) || [];
+const refundList = document.getElementById("refundList");
+
+if(refunds.length === 0){
+  refundList.innerHTML = `
+    <div class="refund-card text-center">
+      <h4>No Refunds Found</h4>
+    </div>`;
+}
+
+refunds.slice().reverse().forEach((r, index) => {
+  const realIndex = refunds.length - 1 - index;
+  const card = document.createElement("div");
+  card.className = "refund-card";
+
+  card.innerHTML = `
+    <i class="bi bi-x-circle-fill remove-refund"
+       title="Remove refund history"
+       onclick="removeRefund(${realIndex})"></i>
+
+    <h5>Order ID: <span class="text-warning">${r.orderId}</span></h5>
+    <p><b>Product:</b> ${r.productName}</p>
+    <p><b>Payment Method:</b> ${r.payMethod}</p>
+    <p><b>Refund Amount:</b> ₹${r.amount}</p>
+    <p><b>Status:</b> <span class="badge badge-success">${r.status}</span></p>
+    <p><b>Date:</b> ${r.date}</p>
+
+    <hr class="text-white">
+
+    <h6>⭐ Rate Your Experience</h6>
+
+    <div id="stars-${realIndex}">
+      ${[1,2,3,4,5].map(i=>`
+        <i class="bi bi-star-fill star ${r.review>=i?'active':''}"
+           onclick="selectStar(${realIndex},${i})"></i>`).join("")}
+    </div>
+
+    <textarea id="reviewText-${realIndex}" class="form-control mt-2"
+      placeholder="Write your review..."
+      ${r.submitted ? "disabled" : ""}>${r.reviewText||""}</textarea>
+
+    ${
+      r.submitted
+      ? `<p class="review-done mt-2">✅ Review submitted. Thank you!</p>`
+      : `<button class="btn btn-warning mt-3"
+           onclick="submitReview(${realIndex})">Submit Review</button>`
+    }
+  `;
+
+  refundList.appendChild(card);
+});
+
+function selectStar(index, stars){
+  refunds[index].review = stars;
+  localStorage.setItem("refunds", JSON.stringify(refunds));
+  location.reload();
+}
+
+function submitReview(index){
+  const textArea = document.getElementById("reviewText-" + index);
+  const reviewText = textArea.value.trim();
+
+  if(!refunds[index].review){
+    alert("Please select star rating ⭐");
+    return;
+  }
+
+  if(reviewText.length < 3){
+    alert("Please write a short review ✍️");
+    return;
+  }
+
+  refunds[index].reviewText = reviewText;
+  refunds[index].submitted = true;
+  refunds[index].submittedDate = new Date().toLocaleString();
+
+  localStorage.setItem("refunds", JSON.stringify(refunds));
+  alert("✅ Review submitted successfully");
+  location.reload();
+}
+
+/* ➖ Remove refund history */
+function removeRefund(index){
+  if(!confirm("Remove this refund history?")) return;
+  refunds.splice(index,1);
+  localStorage.setItem("refunds", JSON.stringify(refunds));
+  location.reload();
+}
+</script>
+
+</body>
+</html>

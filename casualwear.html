@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FASION-ICONS</title>
+    <link rel="stylesheet" href="celebrity.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="inde">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; margin: 0; }
+        .page-title { text-align: center; margin: 20px 0; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 30px; padding: 20px; max-width: 1350px; margin: auto; }
+        .product-card { background: #fff; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; height: 350px; object-fit: contain; border-radius: 5px; background-color: #f9f9f9; } /* fixed */
+        .sizes span { cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; margin: 5px 2px; border-radius: 4px; user-select: none; }
+        .sizes span.active { background-color: #ff6f61; color: white; border-color: #ff6f61; }
+        .buy-btn { background-color: #ff6f61; border: none; color: white; padding: 6px 12px; border-radius: 5px; cursor: pointer; margin-left: 5px; }
+        .buy-btn:hover { background-color: #e55a4e; }
+        .wishlist { cursor: pointer; font-size: 22px; margin-right: 5px; }
+        footer { background-color:gray; color: #fff; padding: 30px 70px; }
+        .footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto; }
+        .footer-section { flex: 1; min-width: 200px; margin: 10px; }
+        .footer-section h3 { margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 5px; }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li { margin: 8px 0; }
+        .footer-section ul li a { color: #fff; text-decoration: none; transition: color 0.3s; }
+        .footer-section ul li a:hover { color: black; }
+        @media (max-width: 768px) { .footer-container { flex-direction: column; } .footer-section { margin: 20px 0; } }
+        .whatsapp-btn{
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background:#25D366;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  cursor:pointer;
+  z-index:10000;
+  box-shadow:0 8px 18px rgba(0,0,0,.3);
+  transition:0.3s;
+}
+.whatsapp-btn:hover{
+  transform:scale(1.1);
+}
+.whatsapp-chat-box{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:350px;
+  border-radius:18px;
+  overflow:hidden;
+  display:none;
+  z-index:10000;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+.chat-header{
+  background:linear-gradient(135deg,#00614B,#003B2E);
+  color:white;
+  padding:18px 20px;
+}
+.chat-header h5{
+  margin:5px 0;
+  font-weight:700;
+}
+.chat-body{
+  background:white;
+  padding:18px;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 40px;
+  border-bottom:1px solid #ddd;
+  background:#fff;
+}
+
+/* LEFT MENU */
+.nav-left{
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+.nav-left a{
+  text-decoration:none;
+  color:#000;
+  font-size:16px;
+  font-weight:600;
+}
+
+/* LOGO CENTER */
+.logo{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.logo img{
+  width:110px;
+}
+
+/* RIGHT ICONS */
+.nav-right{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.nav-right i{
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .navbar{
+    padding:10px 20px;
+  }
+  .nav-left{
+    gap:12px;
+  }
+  .logo img{
+    width:90px;
+  }
+}
+.rewards-btn{
+  position: fixed;
+  left: 0;
+  top: 86%;
+  background: linear-gradient(45deg,#2e2e2e,#6b3fa0);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: .3s;
+}
+.rewards-btn{
+  position: fixed;
+  left: 0;
+  bottom: 20px;  /* Easy control */
+}
+
+.rewards-btn:hover{
+  left: 0;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div class="shipping-bar">
+        FREE SHIPPING <span>Across India For Paid Orders Over ₹899</span>
+      </div>
+      
+<header>
+    <div class="top-bar">
+        <img src="Asserts/log.jpg" alt="Logo" id="logo">
+        <div class="icon-bar">
+            <a href="search.html"><i class="fa fa-search"></i></a>
+            <a href="gift.html"><i class="fa fa-gift"></i></a>
+            <a href="profile.html"><i class="fa fa-user"></i></a>
+            <a href="wishlist.html"><i class="fa fa-heart"></i></a>
+            <a href="track-order.html"><i class="fa fa-shopping-cart"></i></a>
+        </div>
+    </div>
+    <nav class="navbar">
+        <a href="celebrity.html" class="link-1">CELEBRITY LOOKS</a>
+        <a href="newarrivals.html" class="link-1">NEW ARRIVALS</a>
+       <div class="dropdown">
+            <a href="shirts.html" class="link-1 dropdown-link">SHIRTS <span class="arrow"></span></a>
+            <div class="dropdown-menu">
+                <a href="printed.html">Printed</a>
+                <a href="Stripe.html">Stripe Shirts</a>
+                <a href="cotton.html">Cotton Shirts</a>
+                <a href="checked.html">Checked Shirts</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="t-shirts.html" class="link-1 dropdown-link">T-SHIRTS <span class="arrow"></span></a>
+            <div class="dropdown-menu">
+                <a href="polo.html">Polo</a>
+                <a href="vneck.html">V Neck</a>
+               
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="trousers.html" class="link-1 dropdown-link">TROUSERS <span class="arrow"></span></a>
+            <div class="dropdown-menu">
+                <a href="workwear.html">Work Wear</a>
+                <a href="casualwear.html">Casual Wear</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="innerwear.html" class="link-1 dropdown-link">INNERWEAR <span class="arrow"></span></a>
+            <div class="dropdown-menu">
+                <a href="brief.html">Brief</a>
+                <a href="boxer.html">Boxer</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="comfortwear.html" class="link-1 dropdown-link">COMFORTWEAR <span class="arrow"></span></a>
+            <div class="dropdown-menu">
+                <a href="loungewear.html">Loungewear</a>
+            </div>
+        </div>
+       <div class="dropdown">
+            <a href="essentials.html" class="link-1 dropdown-link">ESSENTIALS<span class="arrow"></span></a>
+            <div class="dropdown-menu">
+                <a href="perfume.html">Perfume</a>
+                <a href="deodorant.html">Deodorant</a>
+                <a href="bodymist.html">Bodymist</a>
+                <a href="talcum.html">Talcum</a>
+            </div>
+        </div>
+    </nav>
+</header>
+<h2 class="page-title">CASUALWEAR</h2>
+<div class="product-grid">
+    <div class="product-card">
+        <img src="Asserts/pa-1.jpg.png" alt="Olive Green Plain Shirt">
+        <h6>Olive Green Plain </h6>
+        <p class="price">₹1,449.00</p>
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Olive Green Plain ', 1449, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa-2.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa3.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa-4.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa5.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa6.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa7.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa8.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa9.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa10.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa11.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+    <div class="product-card">
+        <img src="Asserts/pa12.jpg.png" alt="Green Checked Casual Shirt">
+        <h6>Green Checked Casual </h6>
+        <p class="price">₹1,349.00</p>
+
+        <div class="sizes">
+            <span onclick="selectSize(this)">S</span>
+            <span onclick="selectSize(this)">M</span>
+            <span onclick="selectSize(this)">L</span>
+            <span onclick="selectSize(this)">XL</span>
+            <span onclick="selectSize(this)">XXL</span>
+        </div>
+
+        <div class="icons">
+            <span class="wishlist" onclick="toggleWishlist(this)">♡</span>
+            <button class="buy-btn" onclick="buyNow('Green Checked Casual ', 1349, this)">🛒 </button>
+        </div>
+    </div>
+
+</div>
+<div class="pagination">
+    <a class="dd-arrow" href="workwear.html">&#10094;</a>
+    <a href="index.html">0</a>
+    <a href="celebrity.html">1</a>
+    <a href="newarrivals.html">2</a>
+    <a href="casualwear.html" class="active">3</a>
+    <a href="tshirts.html">4</a>
+    <a href="trousers.html">5</a>
+    <a href="innerwear.html">6</a>
+    <a href="comfortwear.html">7</a>
+    <a href="essentials.html">8</a>
+    <a class="dd-arrow" href="trousers.html">&#10095;</a>
+  </div>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+                 <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="institutional-order.html">Institutional Order</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="your-story.html">Your Story Your Style</a></li>
+                <li><a href="store-locator.html">Store Locator</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <ul>
+                <li><a href="privacy-policy.html">Policy For Privacy</a></li>
+                <li><a href="return-refund.html">Return & Refund Policy</a></li>
+                <li><a href="shipping.html">Shipping Policy</a></li>
+                <li><a href="terms.html">Terms & Condition</a></li>
+                <li><a href="terms-of-service.html">Terms Of Service</a></li>
+                <li><a href="return-exchange.html">Return & Exchange</a></li>
+            </ul>
+        </div> 
+        <div class="footer-section">
+            <ul>
+                <li><a href="signup.html" ><h2 id="g1">SIGN UP</h2></a></li>
+                <li><a href="save.html"></a><h2 id="g1">AND SAVE</h2></a></li>
+                <h6>Subscribe to get updates & informations</h6>
+            </ul>
+        </div>
+
+        <div class="footer-section app-download">
+            <h2 >GET OUR APP</h2>
+            <p id="hd">Download Our App For The<br> Best Shopping Experience.</p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                 width="180" class="mb-2">
+    
+            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                 width="180">
+          </div>
+     </div>
+     <div class="subscribe-section">
+        <div class="subscribe-box">
+          <input type="email" id="emailInput" placeholder="Enter your email">
+          <a href="contact.html" style="color: white;">✉</a>
+        </div>
+        <div id="message"></div>
+      </div>
+      
+      <div class="social-icons">
+        <a href="https://www.instagram.com" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    
+        <a href="https://www.facebook.com" target="_blank" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    
+        <a href="https://www.youtube.com" target="_blank" title="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+    
+        <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+    </div>
+    
+    <h6 id="ft">Powered by Neohorizon Analytics</h6>
+        
+     <div class="whatsapp-btn" onclick="toggleChat()">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      
+      <div class="whatsapp-btn" onclick="toggleChat()">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+
+      <a href="rewards.html" class="rewards-btn">
+        <i class="fa-solid fa-fan"></i>
+        Rewards
+    </a>      
+      <!-- Chat Box -->
+      <div class="whatsapp-chat-box bg-white">
+        <div class="chat-header">
+          <div class="d-flex align-items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="38" class="me-2">
+            <div>
+              <h5 class="m-0">Hi there 👋</h5>
+              <small>We are here to help you</small>
+            </div>
+          </div>
+        </div>
+      
+        <div class="chat-body">
+          <p class="fw-semibold">Hey, how can we help you?</p>
+      
+          <div class="input-group mb-3">
+            <span class="input-group-text fw-bold">+91</span>
+            <input id="userNumber" class="form-control" placeholder="Enter Your Number">
+          </div>
+      
+          <button class="btn btn-success w-100 py-2 fw-bold" onclick="sendMessage()">
+            <i class="fa-solid fa-paper-plane me-2"></i>Send Us a Text
+          </button>
+        </div>  
+    </div>
+<script>
+    function selectSize(element){
+        const siblings = element.parentElement.querySelectorAll('span');
+        siblings.forEach(sib => sib.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function buyNow(name, price, button){
+    const sizeContainer = button.closest('.product-card').querySelector('.sizes');
+    const selectedSize = sizeContainer.querySelector('span.active');
+
+    if(!selectedSize){
+        alert('Please select a size first!');
+        return;
+    }
+
+    // Save product details for delivery page
+    const product = {
+        productName: name,
+        price: price,
+        size: selectedSize.textContent,
+        productImage: button.closest('.product-card').querySelector('img').src
+    };
+
+    localStorage.setItem('productForDelivery', JSON.stringify(product));
+
+    // Redirect to delivery page
+    window.location.href = "delivery.html";
+}
+
+
+    // Heart single & double click
+    function toggleWishlist(element){
+        if(element.clickTimeout){ clearTimeout(element.clickTimeout); element.clickTimeout = null; }
+        if(!element.clickCount) element.clickCount = 0;
+        element.clickCount++;
+
+        if(element.clickCount === 1){
+            element.clickTimeout = setTimeout(()=>{
+                if(element.textContent === '♡'){
+                    element.textContent = '❤️';
+                    element.style.color = '#ff6f61';
+                } else {
+                    element.textContent = '❤️';
+                    element.style.color = '#000';
+                }
+                element.clickCount = 0;
+            }, 300);
+        } else if(element.clickCount === 2){
+            clearTimeout(element.clickTimeout);
+            element.clickTimeout = null;
+            element.clickCount = 0;
+
+            const card = element.closest('.product-card');
+            const product = {
+                img: card.querySelector('img').src,
+                name: card.querySelector('h6').textContent,
+                price: card.querySelector('.price').textContent,
+                size: card.querySelector('.sizes .active') ? card.querySelector('.sizes .active').textContent : 'Not Selected'
+            };
+
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            wishlist.push(product);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+
+            window.location.href = 'wishlist.html';
+        }
+    }
+    function toggleChat(){
+  const box = document.querySelector(".whatsapp-chat-box");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+    function sendMessage(){
+  const number = document.getElementById("userNumber").value;
+
+  if(number === ""){
+    alert("Please enter your mobile number");
+    return;
+  }
+
+  const businessNumber = "919876543210";   // CHANGE THIS TO YOUR NUMBER
+
+  window.open(`https://wa.me/${businessNumber}?text=Hello,%20I%20need%20help!%20My%20number%20is%20+91${number}`, "_blank");
+}
+
+ 
+</script>
+
+</body>
+</html>

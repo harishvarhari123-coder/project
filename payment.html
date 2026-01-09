@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* BODY */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #e0f7ff, #f0f0f5);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* MAIN BOX */
+.box {
+  max-width: 500px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+h2 {
+  text-align: center;
+  margin: 8px 0 20px;
+  font-weight: 600;
+  color: #007bff;
+  letter-spacing: 1px;
+}
+
+/* AMOUNT CARD */
+.amount {
+  text-align: center;
+  background: linear-gradient(90deg, #dff3ff, #b2e5ff);
+  padding: 18px;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #007bff;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 15px rgba(0,123,255,0.15);
+  transition: background 0.3s ease;
+}
+.amount:hover {
+  background: linear-gradient(90deg, #b2e5ff, #dff3ff);
+}
+
+/* METHOD TITLE */
+.method-title {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* PAYMENT METHODS */
+.method {
+  border: 2px solid #cfcfcf;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.3s;
+  align-items: center;
+  background: #fafafa;
+}
+.method:hover {
+  border-color: #007bff;
+  background: #eaf2ff;
+  transform: translateX(5px);
+}
+.method.active {
+  border-color: #007bff;
+  background: #e0f0ff;
+  box-shadow: 0 5px 15px rgba(0,123,255,0.25);
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #28a745, #2ecc71);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 18px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+button:hover {
+  background: linear-gradient(90deg, #2ecc71, #28a745);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* POPUP BOX */
+.popup-box {
+  width: 400px;
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 25px;
+  text-align: center;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: popUp 0.4s ease forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CONFIRM AMOUNT POPUP STYLE */
+.popup-box.confirm-amount {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  color: #155724;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.popup-box.confirm-amount input {
+  width: 70%;
+  font-size: 20px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid #28a745;
+  margin-bottom: 20px;
+  background: #f0fff0;
+}
+
+/* UPI PIN POPUP STYLE */
+.popup-box.upi-pin {
+  background: linear-gradient(135deg, #fff3cd, #ffeeba);
+  color: #856404;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.popup-box.upi-pin input {
+  width: 60%;
+  font-size: 22px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid #856404;
+  margin-bottom: 20px;
+  background: #fff8e1;
+}
+
+/* BANK DROPDOWN SEARCH */
+.bank-select {
+  width: 70%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #856404;
+  margin-bottom: 10px;
+  background: #fff8e1;
+  color: #856404;
+}
+.bank-search {
+  width: 70%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #856404;
+  margin-bottom: 15px;
+  background: #fff8e1;
+  color: #856404;
+}
+
+/* CARD PAYMENT POPUP STYLE */
+.popup-box.card-payment {
+  background: linear-gradient(135deg, #cce5ff, #b8daff);
+  color: #004085;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.popup-box.card-payment input {
+  width: 80%;
+  font-size: 18px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #004085;
+  margin-bottom: 15px;
+  background: #e6f0ff;
+}
+.popup-box.card-payment button {
+  background: linear-gradient(90deg, #007bff, #3399ff);
+}
+.popup-box.card-payment button:hover {
+  background: linear-gradient(90deg, #3399ff, #007bff);
+}
+
+/* POPUP HEADINGS */
+.popup-box h3 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* LOADER */
+.loader {
+  width: 40px; height: 40px;
+  border: 5px solid #ccc;
+  border-top: 5px solid #007bff;
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 1s linear infinite;
+}
+
+/* TICK */
+.tick {
+  font-size: 80px;
+  color: #28a745;
+  animation: pop 0.5s ease-in-out;
+  margin-bottom: 15px;
+}
+
+/* CONFETTI */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  top: 50%;
+  left: 50%;
+  animation: blast 5s ease-out forwards;
+  border-radius: 3px;
+  opacity: 0.9;
+}
+
+/* ANIMATIONS */
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes pop { from {transform: scale(0)} to {transform: scale(1)} }
+@keyframes blast { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes popUp { from {transform: scale(0.7); opacity:0;} to {transform: scale(1); opacity:1;} }
+/* FIX BANK NAME VISIBILITY */
+.bank-option span,
+.bank span,
+.popup-box span {
+  color: #222 !important;
+  font-weight: 500;
+}
+
+/* UPI APP BUTTON TEXT */
+.popup-box button {
+  color: #222 !important;
+}
+
+/* Ensure images don't fade text */
+.popup-box img {
+  opacity: 1 !important;
+}
+
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Secure Payment</h2>
+
+  <div class="amount">
+    Payable ₹<span id="payAmount">0</span><br>
+    <small>Wallet Used ₹<span id="walletUse">0</span></small>
+  </div>
+
+  <p class="method-title">Choose Payment Method</p>
+
+  <div id="upi" class="method" onclick="selectMethod('UPI')">
+    <span>💳 UPI Payment</span><span>✔</span>
+  </div>
+
+  <div id="card" class="method" onclick="selectMethod('CARD')">
+    <span>💠 Debit / Credit Card</span><span>✔</span>
+  </div>
+
+  <div id="cod" class="method" onclick="selectMethod('COD')">
+    <span>📦 Cash On Delivery</span><span>✔</span>
+  </div>
+
+  <button onclick="payNow()">Continue</button>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box" id="popupBox"></div>
+</div>
+
+<audio id="successSound">
+  <source src="images/phone.mp3">
+</audio>
+
+<script>
+// LOGIC REMAINS UNTOUCHED
+let users = JSON.parse(localStorage.getItem("walletUsers")) || [];
+let data = JSON.parse(localStorage.getItem("checkoutFinal")) || {};
+let selected = null;
+
+document.getElementById("payAmount").textContent = data.totalPaid || 0;
+document.getElementById("walletUse").textContent = data.rewardUsed || 0;
+
+function selectMethod(m) {
+  selected = m;
+  ["upi", "card", "cod"].forEach(i => document.getElementById(i).classList.remove("active"));
+  document.getElementById(m.toLowerCase()).classList.add("active");
+}
+
+function showPopup(html, type="default") {
+  const popup = document.getElementById("popup");
+  const popupBox = document.getElementById("popupBox");
+  popup.style.display = "flex";
+  popupBox.innerHTML = html;
+  popupBox.className = "popup-box";
+  if(type==="confirm") popupBox.classList.add("confirm-amount");
+  else if(type==="upi") popupBox.classList.add("upi-pin");
+  else if(type==="card") popupBox.classList.add("card-payment");
+}
+
+function payNow() {
+  if (!selected) { alert("Select payment method"); return; }
+  if (selected === "UPI") {
+    showPopup(`
+      <h3 style="margin-bottom:15px; font-weight:600; text-align:center;">Select UPI App</h3>
+
+      <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
+        <button onclick="upiAmount()" style="display:flex; align-items:center; gap:10px; padding:10px 20px; border-radius:12px; border:none; cursor:pointer; background:#f0f0f0; width:80%; max-width:250px; font-weight:500;">
+          <img src="images/gpay.jpg" alt="GPay" style="width:30px; height:30px;"> Google Pay
+        </button>
+
+        <button onclick="upiAmount()" style="display:flex; align-items:center; gap:10px; padding:10px 20px; border-radius:12px; border:none; cursor:pointer; background:#f0f0f0; width:80%; max-width:250px; font-weight:500;">
+          <img src="images/phonepay.jpg" alt="PhonePe" style="width:30px; height:30px;"> PhonePe
+        </button>
+
+        <button onclick="upiAmount()" style="display:flex; align-items:center; gap:10px; padding:10px 20px; border-radius:12px; border:none; cursor:pointer; background:#f0f0f0; width:80%; max-width:250px; font-weight:500;">
+          <img src="images/paytm.jpg" alt="Paytm" style="width:30px; height:30px;"> Paytm
+        </button>
+      </div>
+    `);
+  } else if (selected === "CARD") {
+    showPopup(`
+      <h3>Card Payment</h3>
+      <input placeholder="Card Number"><br>
+      <input placeholder="Expiry (MM/YY)"><br>
+      <input placeholder="CVV"><br>
+      <button onclick="processPayment()">Pay Securely</button>
+    `, "card");
+  } else {
+    confirmOrder(false);
+  }
+}
+
+
+function upiAmount() {
+  showPopup(`
+    <h3>Confirm Amount</h3>
+    <input value="${data.totalPaid}" disabled><br>
+    <button onclick="upiPin()">Proceed</button>
+  `, "confirm");
+}
+
+function upiPin() {
+  const banks = [
+    "SBI","HDFC","ICICI","Axis","Kotak","Yes Bank","PNB","Bank of Baroda",
+    "IDBI","Union Bank","Indian Bank","Canara","UCO","Central Bank","Bank of India",
+    "Federal","RBL","IDFC","South Indian","City Union"
+  ];
+
+  let options = banks.map(bank => `<option value="${bank}">${bank}</option>`).join('');
+  let dropdownHTML = `
+    <input type="text" id="bankSearch" class="bank-search" placeholder="Search bank...">
+    <select id="bankSelect" class="bank-select">${options}</select>
+  `;
+
+  showPopup(`
+    <h3>Enter UPI PIN</h3>
+    ${dropdownHTML}
+    <input id="upiPin" type="password" maxlength="6" placeholder="------"><br>
+    <button id="payBtn" disabled onclick="processPayment()">Pay</button>
+  `, "upi");
+
+  const pinInput = document.getElementById("upiPin");
+  const payBtn = document.getElementById("payBtn");
+  if (pinInput && payBtn) {
+    pinInput.addEventListener("input", () => {
+      payBtn.disabled = pinInput.value.length !== 6;
+    });
+  }
+
+  // SEARCH FILTER
+  const searchInput = document.getElementById("bankSearch");
+  const bankSelect = document.getElementById("bankSelect");
+  searchInput.addEventListener("input", () => {
+    const filter = searchInput.value.toLowerCase();
+    Array.from(bankSelect.options).forEach(option => {
+      option.style.display = option.text.toLowerCase().includes(filter) ? '' : 'none';
+    });
+  });
+}
+
+function processPayment() {
+  showPopup(`<h3>Processing...</h3><div class="loader"></div>`);
+  setTimeout(() => {
+    const successSound = document.getElementById("successSound");
+    successSound.play().catch(() => {});
+    showPopup(`<div class="tick">✔</div><h3>Payment Successful</h3> <br> please wait...`);
+    setTimeout(paperBlast, 50);
+    setTimeout(() => confirmOrder(true), 2000);
+  }, 1500);
+}
+
+function paperBlast() {
+  const popupBox = document.getElementById("popupBox");
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const a = Math.random() * 2 * Math.PI;
+    const d = 80 + Math.random() * 260;
+    c.style.setProperty("--x", Math.cos(a) * d + "px");
+    c.style.setProperty("--y", Math.sin(a) * d + "px");
+    c.style.setProperty("--r", Math.random() * 720 + "deg");
+    c.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+    popupBox.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+function confirmOrder(paidOnline = false) {
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const orderId = "ORD" + Date.now();
+  orders.push({
+    id: orderId,
+    product: data.product || "Unknown",
+    image: data.image || "",
+    totalPaid: data.totalPaid || 0,
+    payMethod: selected,
+    displayColor: selected === "COD" ? "red" : "green"
+  });
+  localStorage.setItem("orders", JSON.stringify(orders));
+  localStorage.setItem("currentOrderId", orderId);
+  window.location.href = "track-order.html";
+}
+function upiPin() {
+  const banks = [
+  {name:"State Bank of India", logo:"images/sbi.jpg"},
+  {name:"HDFC Bank", logo:"images/hdfc.jpg"},
+  {name:"ICICI Bank", logo:"images/icici.jpg"},
+  {name:"Axis Bank", logo:"images/axis.jpg"},
+  {name:"Kotak Mahindra Bank", logo:"images/kotak.jpg"},
+  {name:"Yes Bank", logo:"images/yes.jpg"},
+  {name:"Punjab National Bank", logo:"images/png.jpg"},
+  {name:"Bank of Baroda", logo:"images/bob.jpg"},
+  {name:"Indian Bank", logo:"images/indian.jpg"},
+  {name:"Union Bank of India", logo:"images/union.jpg"},
+  {name:"IDFC First Bank", logo:"images/idfc.jpg"},
+  {name:"Central Bank of India", logo:"images/central.jpg"},
+  {name:"Canara Bank", logo:"images/canara.jpg"},
+  {name:"IndusInd Bank", logo:"images/indusind.jpg"},
+  {name:"Federal Bank", logo:"images/federal.jpg"},
+  {name:"RBL Bank", logo:"images/rbl.jpg"},
+  {name:"Bank of India", logo:"images/boi.jpg"},
+  {name:"UCO Bank", logo:"images/uco.jpg"},
+  {name:"Karur Vysya Bank", logo:"images/kyb.jpg"},
+  {name:"City Union Bank", logo:"images/cub.jpg"},
+  {name:"Indian Overseas Bank", logo:"images/iob.jpg"}
+
+];
+
+
+  showPopup(`
+    <h3 style="margin-bottom:15px; font-weight:600; color:#856404; text-align:center;">Select Bank & Enter UPI PIN</h3>
+
+    <div id="selectedBank" style="margin-bottom:15px; font-weight:600; color:#007bff; text-align:center;">Selected Bank: None</div>
+
+    <input type="text" id="bankSearch" placeholder="Search Bank..." 
+      style="width:90%; max-width:300px; padding:10px 12px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc; display:block; margin-left:auto; margin-right:auto;">
+
+    <div id="bankDropdown" style="width:90%; max-width:300px; margin:auto; max-height:180px; overflow-y:auto; border:1px solid #ccc; border-radius:8px; background:#fff;">
+      ${banks.map(bank => `
+        <div class="bank-option" data-name="${bank.name}" style="display:flex; align-items:center; padding:8px 10px; cursor:pointer; border-bottom:1px solid #eee;">
+          <img src="${bank.logo}" alt="${bank.name}" style="width:25px; height:25px; margin-right:10px;">
+          <span>${bank.name}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <input id="upiPin" type="password" maxlength="6" placeholder="------" 
+      style="width:60%; max-width:150px; padding:10px; text-align:center; border-radius:8px; border:1px solid #856404; margin:20px auto 15px auto; display:block;">
+
+    <button id="payBtn" disabled style="width:60%; max-width:150px; display:block; margin:auto;" onclick="processPayment()">Pay</button>
+  `, "upi");
+
+  const pinInput = document.getElementById("upiPin");
+  const payBtn = document.getElementById("payBtn");
+  const bankSearch = document.getElementById("bankSearch");
+  const bankDropdown = document.getElementById("bankDropdown");
+  const selectedBank = document.getElementById("selectedBank");
+
+  let selectedBankName = "";
+
+  // Enable Pay button when PIN is 6 digits and bank selected
+  const togglePayBtn = () => {
+    payBtn.disabled = !(pinInput.value.length === 6 && selectedBankName);
+  };
+
+  if(pinInput && payBtn) {
+    pinInput.addEventListener("input", togglePayBtn);
+  }
+
+  // Bank selection
+  bankDropdown.querySelectorAll(".bank-option").forEach(option => {
+    option.addEventListener("click", () => {
+      selectedBankName = option.dataset.name;
+      selectedBank.textContent = "Selected Bank: " + selectedBankName;
+      togglePayBtn();
+    });
+  });
+
+  // Filter banks on search
+  bankSearch.addEventListener("input", () => {
+    const filter = bankSearch.value.toLowerCase();
+    bankDropdown.querySelectorAll(".bank-option").forEach(option => {
+      option.style.display = option.dataset.name.toLowerCase().includes(filter) ? "flex" : "none";
+    });
+  });
+}
+function confirmOrder(paidOnline = false) {
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const orderId = "ORD" + Date.now();
+
+  // --- Current date & time ---
+  const now = new Date();
+
+  // Format date: YYYY-MM-DD
+  const orderDate = now.getFullYear() + "-" 
+                    + String(now.getMonth() + 1).padStart(2, "0") + "-" 
+                    + String(now.getDate()).padStart(2, "0");
+
+  // Format time: HH:MM:SS (24-hour format)
+  const orderTime = String(now.getHours()).padStart(2, "0") + ":" +
+                    String(now.getMinutes()).padStart(2, "0") + ":" +
+                    String(now.getSeconds()).padStart(2, "0");
+
+  // --- Push order ---
+  orders.push({
+    id: orderId,
+    product: data.product || "Unknown",
+    image: data.image || "",
+    totalPaid: data.totalPaid || 0,
+    payMethod: selected,
+    displayColor: selected === "COD" ? "red" : "green",
+    date: orderDate,   // Date stored
+    time: orderTime    // Time stored
+  });
+
+  localStorage.setItem("orders", JSON.stringify(orders));
+  localStorage.setItem("currentOrderId", orderId);
+
+  window.location.href = "track-order.html";
+}
+function saveOrder() {
+  // 1️⃣ Get existing orders from localStorage or start empty
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  // 2️⃣ Create a unique order ID
+  const orderId = "ORD" + Date.now();
+
+  // 3️⃣ Get current date & time
+  const now = new Date();
+  const orderDate = now.getFullYear() + "-" +
+                    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+                    String(now.getDate()).padStart(2, "0");
+  const orderTime = String(now.getHours()).padStart(2, "0") + ":" +
+                    String(now.getMinutes()).padStart(2, "0") + ":" +
+                    String(now.getSeconds()).padStart(2, "0");
+
+  // 4️⃣ Push new order (payment method, date & time)
+  orders.push({
+    id: orderId,
+    payMethod: selected || "Unknown",  // UPI, CARD, or COD
+    date: orderDate,
+    time: orderTime
+  });
+
+  // 5️⃣ Save back to localStorage
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  // Optional: store current order ID
+  localStorage.setItem("currentOrderId", orderId);
+}
+// Example function when order payment is canceled
+function handlePaymentCancel(order){
+    // order = {orderId, product, amount, payMethod}
+    if(!order) return;
+
+    // Save canceled order temporarily
+    localStorage.setItem("canceledOrder", JSON.stringify(order));
+
+    // Redirect immediately to refund page
+    window.location.href = "refund.html";
+}
+
+
+</script>
+</body>
+</html>

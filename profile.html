@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+
+<style>
+body {
+    background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+    font-family: 'Segoe UI', sans-serif;
+}
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+.profile-box {
+    max-width: 600px;
+    margin: 50px auto 30px auto;
+}
+.account-box {
+    max-width: 600px;
+    margin: 20px auto 50px auto;
+}
+.profile-image-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px auto;
+}
+#profileImagePreview {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+.profile-image-wrapper:hover #profileImagePreview {
+    transform: scale(1.05);
+}
+.overlay-buttons {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.profile-image-wrapper:hover .overlay-buttons {
+    opacity: 1;
+}
+.overlay-buttons button {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+}
+input:focus, textarea:focus {
+    box-shadow: 0 0 5px #0d6efd;
+    border-color: #0d6efd;
+}
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #0d6efd;
+}
+.form-group {
+    position: relative;
+}
+.btn-success {
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+.btn-success:hover {
+    transform: scale(1.05);
+}
+.card-header {
+    border-radius: 15px 15px 0 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- PROFILE FORM -->
+    <div class="card shadow profile-box">
+        <div class="card-header text-center fw-bold fs-4 text-white" style="background: linear-gradient(45deg, #2196F3, #21CBF3);">
+            My Profile
+        </div>
+
+        <div class="card-body text-center">
+
+            <!-- PROFILE PHOTO -->
+            <div class="profile-image-wrapper">
+                <img src="https://via.placeholder.com/150" id="profileImagePreview" alt="Profile Photo">
+                <div class="overlay-buttons">
+                    <button class="btn btn-sm btn-light" onclick="document.getElementById('profileImage').click()">
+                        <i class="fa fa-camera"></i> Change
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="removeImage()">
+                        <i class="fa fa-trash"></i> Remove
+                    </button>
+                </div>
+            </div>
+
+            <input type="file" id="profileImage" accept="image/*" style="display:none" onchange="previewImage(event)">
+
+            <!-- FORM FIELDS -->
+            <div class="mb-3 form-group text-start">
+                <i class="fa fa-user input-icon"></i>
+                <input type="text" id="name" class="form-control ps-5" placeholder="Full Name">
+            </div>
+
+            <div class="mb-3 form-group text-start">
+                <i class="fa fa-envelope input-icon"></i>
+                <input type="email" id="email" class="form-control ps-5" placeholder="Email">
+            </div>
+
+            <div class="mb-3 form-group text-start">
+                <i class="fa fa-phone input-icon"></i>
+                <input type="text" id="mobile" class="form-control ps-5" placeholder="Mobile">
+            </div>
+
+            <div class="mb-3 form-group text-start">
+                <i class="fa fa-home input-icon"></i>
+                <textarea id="address" class="form-control ps-5" placeholder="Address" rows="3"></textarea>
+            </div>
+
+            <button class="btn btn-success w-100" onclick="saveProfile()">
+                <i class="fa fa-save"></i> Save Profile
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ACCOUNT INFO -->
+    <div class="card shadow account-box">
+        <div class="card-header fw-bold fs-4 text-white" style="background: linear-gradient(45deg, #2196F3, #21CBF3);">
+            Account Info
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><b>Username:</b> HariDevarakonda</li>
+                <li class="list-group-item"><b>Member Since:</b> August 2004</li>
+                <li class="list-group-item"><b>Orders Placed:</b> 11</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// FAST IMAGE with compression (loads instantly)
+function previewImage(event){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const img = new Image();
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+      img.src = e.target.result;
+  };
+  
+  img.onload = function(){
+      const canvas = document.createElement("canvas");
+      const MAX_SIZE = 300;  
+
+      let w = img.width;
+      let h = img.height;
+
+      if(w > h){
+          if(w > MAX_SIZE){
+              h *= MAX_SIZE / w;
+              w = MAX_SIZE;
+          }
+      } else {
+          if(h > MAX_SIZE){
+              w *= MAX_SIZE / h;
+              h = MAX_SIZE;
+          }
+      }
+
+      canvas.width = w;
+      canvas.height = h;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const compressedImage = canvas.toDataURL("image/jpeg", 0.7);
+
+      document.getElementById("profileImagePreview").src = compressedImage;
+      localStorage.setItem("profile_image", compressedImage);
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function removeImage(){
+    document.getElementById("profileImagePreview").src = "https://via.placeholder.com/150";
+    localStorage.removeItem("profile_image");
+}
+
+// SAVE
+function saveProfile(){
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const mobile = document.getElementById("mobile").value;
+    const address = document.getElementById("address").value;
+
+    if(name === "" || email === "" || mobile === "" || address === ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    localStorage.setItem("profile_name", name);
+    localStorage.setItem("profile_email", email);
+    localStorage.setItem("profile_mobile", mobile);
+    localStorage.setItem("profile_address", address);
+
+    window.location.href = "susprofile.html";
+}
+
+// LOAD
+window.onload = function(){
+    if(localStorage.getItem("profile_name")){
+        document.getElementById("name").value = localStorage.getItem("profile_name");
+        document.getElementById("email").value = localStorage.getItem("profile_email");
+        document.getElementById("mobile").value = localStorage.getItem("profile_mobile");
+        document.getElementById("address").value = localStorage.getItem("profile_address");
+    }
+
+    const img = localStorage.getItem("profile_image");
+    if(img){
+        document.getElementById("profileImagePreview").src = img;
+    }
+};
+
+</script>
+
+</body>
+</html>
