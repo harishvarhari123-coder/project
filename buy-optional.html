@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buy Options</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="icon" type="images/favicon.png.jpg" href="images/favicon.png.jpg">
+
+</head>
+<body class="p-4">
+
+<h3 id="productName"></h3>
+<h5>Price: ₹<span id="productPrice"></span></h5>
+
+<div class="mt-4">
+  <button class="btn btn-outline-dark me-3" onclick="addToCart()">Add to Cart</button>
+  <button class="btn btn-dark" onclick="buyNow()">Buy Now</button>
+</div>
+
+<script>
+document.getElementById("productName").innerText =
+  localStorage.getItem("product");
+
+document.getElementById("productPrice").innerText =
+  localStorage.getItem("price");
+
+function addToCart(){
+  window.location.href = "cart.html";
+}
+
+function buyNow(){
+  window.location.href = "checkout.html";
+}
+</script>
+
+</body>
+</html>
